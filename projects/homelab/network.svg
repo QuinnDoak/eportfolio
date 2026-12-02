@@ -1,0 +1,136 @@
+<svg viewBox="0 0 1000 780" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="780" fill="#f6f8fa"/>
+  <text x="500" y="28" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2328">Homelab network</text>
+
+  <!-- solid chain: internet -> router -> mesh -> switch -> pve -->
+  <line x1="310" y1="70" x2="310" y2="100" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="310" y1="155" x2="310" y2="200" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="310" y1="255" x2="310" y2="300" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="310" y1="350" x2="310" y2="400" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="310" y1="465" x2="310" y2="490" stroke="#57606a" stroke-width="1.5"/>
+
+  <!-- wireless mesh label -->
+  <text x="325" y="180" font-size="11" fill="#57606a" font-style="italic">wireless mesh</text>
+
+  <!-- pve branches to vmbr0 / vmbr1 -->
+  <line x1="310" y1="490" x2="130" y2="490" stroke="#57606a" stroke-width="1.5"/>
+  <line x1="130" y1="490" x2="130" y2="520" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="310" y1="490" x2="500" y2="490" stroke="#57606a" stroke-width="1.5"/>
+  <line x1="500" y1="490" x2="500" y2="520" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- vmbr0 -> wazuh VM -->
+  <line x1="130" y1="570" x2="130" y2="620" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- vmbr1 -> Kali / Metasploitable2 -->
+  <line x1="500" y1="570" x2="405" y2="620" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="500" y1="570" x2="605" y2="620" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Kali -> Metasploitable2, the only reachable path -->
+  <line x1="485" y1="652" x2="495" y2="652" stroke="#1a7f37" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- quinn-desktop off the mesh, wifi -->
+  <line x1="420" y1="228" x2="680" y2="232" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="500" y="222" font-size="11" fill="#57606a" font-style="italic">wifi</text>
+
+  <!-- tailscale off pve, dashed -->
+  <line x1="440" y1="432" x2="680" y2="432" stroke="#8250df" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="790" y1="400" x2="790" y2="350" stroke="#8250df" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+
+
+  <!-- Internet -->
+  <rect x="210" y="20" width="200" height="50" rx="10" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text x="310" y="50" text-anchor="middle" font-size="13" fill="#1f2328">Verizon Fios (internet)</text>
+
+  <!-- Router -->
+  <rect x="200" y="100" width="220" height="55" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text x="310" y="122" text-anchor="middle" font-size="12.5" fill="#1f2328">UniFi Express (router)</text>
+  <text x="310" y="140" text-anchor="middle" font-size="11.5" fill="#57606a">192.168.1.1: gateway, DHCP</text>
+
+  <!-- Mesh -->
+  <rect x="200" y="200" width="220" height="55" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text x="310" y="222" text-anchor="middle" font-size="12.5" fill="#1f2328">UniFi Express (mesh)</text>
+  <text x="310" y="240" text-anchor="middle" font-size="11.5" fill="#57606a">192.168.1.139</text>
+
+  <!-- quinn-desktop -->
+  <rect x="680" y="200" width="220" height="65" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text x="790" y="222" text-anchor="middle" font-size="12.5" fill="#1f2328">quinn-desktop (Windows)</text>
+  <text x="790" y="239" text-anchor="middle" font-size="11.5" fill="#57606a">Wazuh agent 001</text>
+  <text x="790" y="254" text-anchor="middle" font-size="11.5" fill="#57606a">192.168.1.82</text>
+
+  <!-- Switch -->
+  <rect x="200" y="300" width="220" height="50" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text x="310" y="321" text-anchor="middle" font-size="12.5" fill="#1f2328">TP-Link 8-port switch</text>
+  <text x="310" y="338" text-anchor="middle" font-size="11.5" fill="#57606a">unmanaged</text>
+
+  <!-- pve -->
+  <rect x="180" y="400" width="260" height="65" rx="8" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <text x="310" y="424" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">pve: Proxmox VE 9.2</text>
+  <text x="310" y="443" text-anchor="middle" font-size="11.5" fill="#57606a">192.168.1.109 · Wazuh agent 002</text>
+
+  <!-- Tailscale -->
+  <rect x="680" y="400" width="220" height="65" rx="8" fill="#fbf2ff" stroke="#8250df" stroke-width="1.5"/>
+  <text x="790" y="422" text-anchor="middle" font-size="12.5" fill="#1f2328">Tailscale subnet router</text>
+  <text x="790" y="438" text-anchor="middle" font-size="11" fill="#57606a">advertises 192.168.1.0/24</text>
+  <text x="790" y="453" text-anchor="middle" font-size="11" fill="#57606a">(100.x, host only)</text>
+
+  <!-- Remote device -->
+  <rect x="680" y="300" width="220" height="50" rx="8" fill="#fbf2ff" stroke="#8250df" stroke-width="1.5"/>
+  <text x="790" y="321" text-anchor="middle" font-size="12.5" fill="#1f2328">Remote device</text>
+  <text x="790" y="338" text-anchor="middle" font-size="11" fill="#57606a">phone / laptop over Tailscale</text>
+
+  <!-- vmbr0 -->
+  <rect x="20" y="520" width="220" height="50" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text x="130" y="541" text-anchor="middle" font-size="12.5" fill="#1f2328">vmbr0: home LAN</text>
+  <text x="130" y="558" text-anchor="middle" font-size="11" fill="#57606a">192.168.1.0/24, bridged to nic0</text>
+
+  <!-- vmbr1 -->
+  <rect x="380" y="520" width="240" height="50" rx="8" fill="#fff0f0" stroke="#cf222e" stroke-width="1.5"/>
+  <text x="500" y="541" text-anchor="middle" font-size="12.5" fill="#1f2328">vmbr1: isolated lab</text>
+  <text x="500" y="558" text-anchor="middle" font-size="11" fill="#cf222e">no uplink, no IP</text>
+
+  <!-- vmbr1 no-route annotation -->
+  <text x="500" y="590" text-anchor="middle" font-size="11" fill="#cf222e">✕ no route to vmbr0 / LAN / internet</text>
+
+  <!-- wazuh VM -->
+  <rect x="10" y="620" width="240" height="65" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text x="130" y="643" text-anchor="middle" font-size="12.5" fill="#1f2328">wazuh VM</text>
+  <text x="130" y="659" text-anchor="middle" font-size="11" fill="#57606a">192.168.1.210</text>
+  <text x="130" y="674" text-anchor="middle" font-size="11" fill="#57606a">manager + dashboard</text>
+
+  <!-- Kali -->
+  <rect x="330" y="620" width="150" height="65" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text x="405" y="645" text-anchor="middle" font-size="12" fill="#1f2328">Kali VM 200</text>
+  <text x="405" y="663" text-anchor="middle" font-size="11" fill="#57606a">10.10.10.10</text>
+  <text x="405" y="678" text-anchor="middle" font-size="10" fill="#57606a">console access only</text>
+
+  <!-- Metasploitable2 -->
+  <rect x="500" y="620" width="210" height="65" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text x="605" y="645" text-anchor="middle" font-size="12" fill="#1f2328">Metasploitable2 VM 201</text>
+  <text x="605" y="663" text-anchor="middle" font-size="11" fill="#57606a">10.10.10.20</text>
+  <text x="605" y="678" text-anchor="middle" font-size="10" fill="#57606a">intentionally vulnerable</text>
+
+  <!-- pi-soc -->
+  <rect x="730" y="620" width="170" height="65" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="815" y="643" text-anchor="middle" font-size="11.5" fill="#57606a">pi-soc (Raspberry Pi)</text>
+  <text x="815" y="659" text-anchor="middle" font-size="10.5" fill="#57606a">Cowrie honeypot</text>
+  <text x="815" y="674" text-anchor="middle" font-size="10.5" fill="#8c959f" font-style="italic">offline, not connected</text>
+
+  <!-- legend -->
+  <g transform="translate(20,730)">
+    <line x1="0" y1="0" x2="26" y2="0" stroke="#57606a" stroke-width="1.5"/>
+    <text x="32" y="4" font-size="11" fill="#57606a">wired / bridge</text>
+    <line x1="150" y1="0" x2="176" y2="0" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <text x="182" y="4" font-size="11" fill="#57606a">wireless</text>
+    <line x1="270" y1="0" x2="296" y2="0" stroke="#8250df" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <text x="302" y="4" font-size="11" fill="#57606a">Tailscale (100.x)</text>
+    <line x1="440" y1="0" x2="466" y2="0" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="3,4"/>
+    <text x="472" y="4" font-size="11" fill="#57606a">offline / not connected</text>
+    <rect x="640" y="-9" width="18" height="12" fill="#fff0f0" stroke="#cf222e" stroke-width="1.5"/>
+    <text x="664" y="2" font-size="11" fill="#57606a">isolated, no route out</text>
+  </g>
+</svg>

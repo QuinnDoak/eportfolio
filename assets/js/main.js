@@ -234,6 +234,7 @@
       .filter((w) => w.featured)
       .map((w) => {
         const tools = (w.tools || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('');
+        const bullets = (w.bullets || []).map((b) => `<li>${esc(b)}</li>`).join('');
         return `
         <article class="exp-card">
           <div class="exp-card-head">
@@ -241,6 +242,7 @@
             <span class="exp-card-date">${esc(w.date)}</span>
           </div>
           <p class="exp-card-summary">${esc(w.summary)}</p>
+          ${bullets ? `<ul class="exp-card-bullets">${bullets}</ul>` : ''}
           ${tools ? `<div class="exp-card-tools">${tools}</div>` : ''}
         </article>`;
       })
@@ -254,6 +256,7 @@
           <span class="exp-tile-role">${esc(w.title)}</span>
           <span class="exp-tile-org">${esc(w.org)}</span>
           <span class="exp-tile-date">${esc(w.date)}</span>
+          ${w.detail ? `<p class="exp-tile-detail">${esc(w.detail)}</p>` : ''}
         </div>`
       )
       .join('');
@@ -274,7 +277,7 @@
 
     root.innerHTML = `
       ${featured}
-      ${tiles ? `<div class="exp-tiles">${tiles}</div>` : ''}
+      ${tiles ? `<h3 class="exp-subhead">Outside the SOC</h3><div class="exp-tiles">${tiles}</div>` : ''}
       <h3 class="exp-subhead">Education</h3>
       ${edu}`;
   }

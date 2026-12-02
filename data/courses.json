@@ -86,14 +86,12 @@
       "semester": "Spring 2026",
       "desc": "Legal frameworks governing cyberspace, including constitutional protections, digital privacy, government surveillance, whistleblower cases, and critical-infrastructure defense law.",
       "highlights": [
-        "Volt Typhoon tabletop exercise: simulated a Chinese state-sponsored attack on the Port of Virginia, covering detection, inter-agency response, and legal authorities under live pressure",
         "Analyzed the Computer Fraud and Abuse Act (CFAA), the foundational U.S. computer-crime statute, and its application to modern cases",
         "Analyzed Fourth Amendment implications in digital surveillance and government access to electronic records",
         "Researched Julian Assange / WikiLeaks and the tension between transparency and national security",
         "Studied legal precedents in data-privacy regulation and cross-border enforcement"
       ],
       "tags": [
-        "Volt Typhoon",
         "CFAA",
         "4th Amendment",
         "Digital Privacy",

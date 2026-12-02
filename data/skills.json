@@ -1,30 +1,89 @@
 [
   {
     "title": "Security Operations",
-    "items": ["CrowdStrike Falcon", "IBM QRadar SIEM", "Microsoft Entra ID", "PagerDuty", "KQL", "Phishing Analysis", "Incident Triage"]
+    "items": [
+      "CrowdStrike Falcon",
+      "IBM QRadar SIEM",
+      "Microsoft Entra ID",
+      "Wazuh",
+      "PagerDuty",
+      "KQL",
+      "AQL",
+      "MITRE ATT&CK",
+      "Phishing Analysis",
+      "Incident Triage"
+    ]
   },
   {
     "title": "GRC & Policy",
-    "items": ["Governance, Risk & Compliance", "Cyber Policy", "Cyber Law", "Security Policy Design"]
+    "items": [
+      "Governance, Risk & Compliance",
+      "Cyber Policy",
+      "Cyber Law",
+      "Security Policy Design"
+    ]
   },
   {
     "title": "Operating Systems",
-    "items": ["Kali Linux", "Arch Linux", "Ubuntu", "Debian", "Windows", "macOS", "VirtualBox", "VMware"]
+    "items": [
+      "Kali Linux",
+      "Arch Linux",
+      "Ubuntu",
+      "Debian",
+      "Windows",
+      "macOS",
+      "Proxmox VE",
+      "VirtualBox",
+      "VMware"
+    ]
   },
   {
     "title": "Networking & Analysis",
-    "items": ["Wireshark", "NetworkMiner", "Nmap", "TCP/IP", "Subnetting", "DNS", "DHCP", "IPv6"]
+    "items": [
+      "Wireshark",
+      "NetworkMiner",
+      "Nmap",
+      "TCP/IP",
+      "Subnetting",
+      "DNS",
+      "DHCP",
+      "IPv6",
+      "Tailscale"
+    ]
   },
   {
     "title": "Security & Defense",
-    "items": ["Snort", "pfSense", "Cowrie Honeypot", "Incident Response", "Log Analysis", "Active Directory", "John the Ripper", "Threat Analysis"]
+    "items": [
+      "Snort",
+      "pfSense",
+      "Cowrie Honeypot",
+      "Incident Response",
+      "Log Analysis",
+      "Active Directory",
+      "John the Ripper",
+      "Threat Analysis"
+    ]
   },
   {
     "title": "Identity & Access",
-    "items": ["PKI", "FIDO", "SSO", "MFA", "Access Control"]
+    "items": [
+      "PKI",
+      "FIDO",
+      "SSO",
+      "MFA",
+      "Access Control"
+    ]
   },
   {
     "title": "Programming & Scripting",
-    "items": ["Python", "Bash", "Vi / Vim", "Git", "Firebase", "HTML / CSS", "Technical Writing"]
+    "items": [
+      "Python",
+      "Bash",
+      "Vi / Vim",
+      "Git",
+      "Firebase",
+      "HTML / CSS",
+      "Technical Writing"
+    ]
   }
 ]

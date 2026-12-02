@@ -5,39 +5,57 @@
       "date": "Aug 2026 to present",
       "title": "Student SOC Analyst",
       "org": "Old Dominion University Student Security Operations Center",
-      "summary": "Selected for a competitive two-semester program with a summer internship. I monitor and respond to live threats across the university on rotating CrowdStrike, PagerDuty, and user investigation shifts, triaging phishing against 85% accuracy, sub-2-minute MTTA, and sub-40-minute MTTR targets, and investigating risky sign-ins and compromised accounts in Entra ID and QRadar using KQL. Identified and contained unauthorized software installs across multiple faculty endpoints in CrowdStrike Falcon, linking the activity to an active malvertising campaign.",
+      "summary": "Selected for a competitive two-semester program with a summer internship. I work rotating CrowdStrike, PagerDuty, and user investigation shifts covering the whole university.",
       "tools": [
         "CrowdStrike Falcon",
         "IBM QRadar",
         "Microsoft Entra ID",
         "PagerDuty",
-        "KQL"
+        "KQL",
+        "AQL"
+      ],
+      "bullets": [
+        "Identified and contained unauthorized software installs across multiple faculty endpoints in CrowdStrike Falcon, and linked the activity to an active malvertising campaign",
+        "Investigate risky sign-ins and compromised accounts using KQL in Microsoft Entra ID and AQL in IBM QRadar, separating real compromises from false positives",
+        "Triage reported phishing through PagerDuty against 85% accuracy, sub-2-minute MTTA, and sub-40-minute MTTR targets",
+        "Document findings and escalate per SOC procedures"
       ]
     },
     {
       "date": "Sep 2026 to present",
       "title": "Stagehand",
-      "org": "IATSE Local #285"
+      "org": "IATSE Local #285",
+      "detail": "Load-ins, set changes, and strikes for concerts at The Dome and Veterans United Home Loans Amphitheater. Cue calls, safety protocols, and a hard clock."
     },
     {
       "date": "Jul 2026",
       "title": "Staff Instructor, CyberAI Summer Camp",
-      "org": "Old Dominion University"
+      "org": "Old Dominion University",
+      "detail": "Built and taught a week of AI and cybersecurity sessions, including hands-on phishing labs. Earned a faculty recommendation to the Student SOC."
     },
     {
       "date": "Aug 2025 to present",
       "title": "Guest Advocate",
-      "org": "Target"
+      "org": "Target",
+      "detail": "Service desk escalations, fraud-sensitive returns, and strict verification procedures. Train new team members."
     },
     {
       "date": "Nov 2024 to present",
-      "title": "Banquet Server",
-      "org": "Traditions Catering and Events"
+      "title": "Banquet Captain",
+      "org": "Traditions Catering and Events",
+      "detail": "Promoted from banquet server. [TODO: what you run on event night, crew size, typical guest count]"
+    },
+    {
+      "date": "[TODO: first year] to present",
+      "title": "Sound Engineer, Annual School Play",
+      "org": "Atlantic Shores [TODO: full school name]",
+      "detail": "Run live sound for the school play every year. [TODO: board, mic count, cast size]"
     },
     {
       "date": "Oct 2022 to May 2024",
       "title": "Team Leader",
-      "org": "Chick-fil-A"
+      "org": "Chick-fil-A",
+      "detail": "Led shifts and coached team members through peak rushes."
     }
   ],
   "education": [
