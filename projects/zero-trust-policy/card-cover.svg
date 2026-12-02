@@ -1,0 +1,17 @@
+<svg viewBox="0 0 1220 480" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <rect width="1220" height="480" fill="#252a30"/>
+  <rect x="40" y="40" width="1140" height="420" rx="14" fill="#1e2227" stroke="#2a2e35"/>
+  <text x="80" y="112" font-size="34" font-weight="600" fill="#e8ebef">Is the DoD Zero Trust Strategy working?</text>
+  <rect x="80" y="150" width="1060" height="80" rx="10" fill="#252a30" stroke="#2a2e35"/>
+  <rect x="80" y="150" width="6" height="80" rx="3" fill="#2dd4bf"/>
+  <text x="112" y="200" font-size="30" font-weight="600" fill="#e8ebef">1. Implementation progress</text>
+  <text x="1110" y="200" font-size="26" fill="#2dd4bf" text-anchor="end">Likely strong</text>
+  <rect x="80" y="250" width="1060" height="80" rx="10" fill="#252a30" stroke="#2a2e35"/>
+  <rect x="80" y="250" width="6" height="80" rx="3" fill="#2dd4bf"/>
+  <text x="112" y="300" font-size="30" font-weight="600" fill="#e8ebef">2. Security outcomes</text>
+  <text x="1110" y="300" font-size="26" fill="#2dd4bf" text-anchor="end">Likely strong</text>
+  <rect x="80" y="350" width="1060" height="80" rx="10" fill="#252a30" stroke="#f0b35a" stroke-dasharray="6 5"/>
+  <rect x="80" y="350" width="6" height="80" rx="3" fill="#f0b35a"/>
+  <text x="112" y="400" font-size="30" font-weight="600" fill="#e8ebef">3. The human side</text>
+  <text x="1110" y="400" font-size="26" fill="#f0b35a" text-anchor="end">Weakest: no measures set</text>
+</svg>

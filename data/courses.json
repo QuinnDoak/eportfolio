@@ -6,13 +6,14 @@
       "semester": "Fall 2026 (in progress)",
       "desc": "Writing-intensive study of national cyber strategy and policy, centered on a five-paper policy analysis series written from the perspective of a policy analyst.",
       "highlights": [
-        "Selected Zero Trust as the focus policy for a five-paper analysis series: the policy case, political implications, and ethical implications so far",
+        "Wrote a five-paper analysis series on the DoD Zero Trust Strategy covering the policy, its politics, ethics, and social impact, ending in a three-layer framework for assessing whether it works",
         "Wrote a 1,000-word midterm paper analyzing the March 2026 National Cybersecurity Strategy, with a deep dive on one of its six policy pillars",
         "Weekly analysis discussions on current cyber strategy topics"
       ],
       "tags": [
         "Policy Analysis",
         "Zero Trust",
+        "NIST SP 800-207",
         "Governance",
         "Cyber Strategy"
       ]

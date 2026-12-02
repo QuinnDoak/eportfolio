@@ -23,38 +23,26 @@
     "caseStudy": true
   },
   {
-    "slug": "constant-hall-network",
-    "title": "Constant Hall Network Design",
-    "category": "Networking · Coursework",
+    "slug": "zero-trust-policy",
+    "title": "Assessing the DoD Zero Trust Strategy",
+    "category": "GRC · Coursework",
     "status": "completed",
     "featured": true,
-    "summary": "Structured cabling design for Constant Hall at ODU, applying TIA/EIA-568 standards and delivered as a stakeholder-ready PDF presentation. (CYSE 495)",
-    "tags": [
-      "Network Design",
-      "TIA/EIA-568",
-      "Cat 5e",
-      "Infrastructure"
-    ],
-    "image": null,
-    "links": {},
-    "caseStudy": false
-  },
-  {
-    "slug": "cyse425w-policy-analysis",
-    "title": "Zero Trust Policy Analysis Series",
-    "category": "GRC · Coursework",
-    "status": "in progress",
-    "featured": true,
-    "summary": "A five-paper policy analysis of Zero Trust written as a policy analyst: the policy case, political implications, and ethical tradeoffs. (CYSE 425W)",
+    "summary": "A five-paper policy analysis of the DoD Zero Trust Strategy from four angles, ending in a three-layer framework for judging whether it works. (CYSE 425W)",
     "tags": [
       "Policy Analysis",
       "Zero Trust",
-      "Governance",
-      "APA Writing"
+      "NIST SP 800-207",
+      "Governance"
     ],
-    "image": null,
+    "image": {
+      "src": "projects/zero-trust-policy/card-cover.svg",
+      "alt": "Three-layer assessment of the DoD Zero Trust Strategy: implementation progress and security outcomes likely strong, the human side weakest.",
+      "width": 1220,
+      "height": 480
+    },
     "links": {},
-    "caseStudy": false
+    "caseStudy": true
   },
   {
     "slug": "cyberai-camp-curriculum",
@@ -75,6 +63,23 @@
       "width": 1141,
       "height": 289
     },
+    "links": {},
+    "caseStudy": false
+  },
+  {
+    "slug": "constant-hall-network",
+    "title": "Constant Hall Network Design",
+    "category": "Networking · Coursework",
+    "status": "completed",
+    "featured": true,
+    "summary": "Structured cabling design for Constant Hall at ODU, applying TIA/EIA-568 standards and delivered as a stakeholder-ready PDF presentation. (CYSE 495)",
+    "tags": [
+      "Network Design",
+      "TIA/EIA-568",
+      "Cat 5e",
+      "Infrastructure"
+    ],
+    "image": null,
     "links": {},
     "caseStudy": false
   }

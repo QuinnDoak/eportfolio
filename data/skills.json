@@ -20,6 +20,9 @@
     "title": "GRC & Policy",
     "items": [
       "Governance, Risk & Compliance",
+      "Policy Analysis",
+      "NIST SP 800-207 (Zero Trust)",
+      "CISA Zero Trust Maturity Model",
       "Cyber Policy",
       "Cyber Law",
       "Security Policy Design"
