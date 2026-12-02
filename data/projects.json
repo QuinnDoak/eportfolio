@@ -1,11 +1,34 @@
 [
   {
+    "slug": "homelab",
+    "title": "Proxmox + Wazuh Homelab",
+    "category": "SOC · Home lab",
+    "status": "active",
+    "featured": true,
+    "summary": "Built a segmented home SOC lab with a Wazuh SIEM and OPNsense firewall, and wrote a brute-force detection mapped to MITRE T1110.001.",
+    "tags": [
+      "Proxmox",
+      "Wazuh",
+      "OPNsense",
+      "MITRE ATT&CK",
+      "Detection Engineering"
+    ],
+    "image": {
+      "src": "projects/homelab/wazuh-agents.webp",
+      "alt": "Wazuh endpoints dashboard showing two active agents, a Windows 11 desktop and the Proxmox host.",
+      "width": 1916,
+      "height": 739
+    },
+    "links": {},
+    "caseStudy": true
+  },
+  {
     "slug": "constant-hall-network",
     "title": "Constant Hall Network Design",
     "category": "Networking · Coursework",
     "status": "completed",
     "featured": true,
-    "summary": "Full network infrastructure design for Constant Hall at ODU, delivered as a stakeholder-ready PDF presentation applying TIA/EIA-568 standards. (CYSE 495)",
+    "summary": "Structured cabling design for Constant Hall at ODU, applying TIA/EIA-568 standards and delivered as a stakeholder-ready PDF presentation. (CYSE 495)",
     "tags": [
       "Network Design",
       "TIA/EIA-568",

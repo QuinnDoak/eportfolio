@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Proxmox + Wazuh Homelab | Quinn Doak</title>
+<meta name="description" content="A segmented home SOC lab built on Proxmox: a Wazuh SIEM watching real hosts, a custom brute-force detection mapped to MITRE T1110.001, and an isolated attack range.">
+<meta name="author" content="Quinn Doak">
+<meta name="theme-color" content="#141618">
+<link rel="canonical" href="https://quinndoak.dev/projects/homelab/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://quinndoak.dev/projects/homelab/">
+<meta property="og:title" content="Proxmox + Wazuh Homelab | Quinn Doak">
+<meta property="og:description" content="A Wazuh SIEM on Proxmox, a custom brute-force detection tested offline and live, and an isolated Kali vs Metasploitable range.">
+<meta property="og:image" content="https://quinndoak.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Proxmox + Wazuh Homelab | Quinn Doak">
+<meta name="twitter:description" content="A Wazuh SIEM on Proxmox, a custom brute-force detection tested offline and live, and an isolated Kali vs Metasploitable range.">
+<meta name="twitter:image" content="https://quinndoak.dev/og-image.png">
+
+<!-- Icons -->
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="../../" class="site-logo"><span class="logo-dot" aria-hidden="true"></span>quinndoak.dev</a>
+    <nav aria-label="Main">
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+      <div class="nav-links" id="nav-menu">
+        <a href="../../#work" aria-current="page">/work</a>
+        <a href="../../#experience">/experience</a>
+        <a href="../../#about">/about</a>
+        <a href="../../resume.pdf" class="nav-resume" download>/resume.pdf</a>
+        <a href="../../resume.pdf" class="nav-menu-cta" download>Download resume</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-label="Project summary">
+    <div class="cs-hero-inner">
+      <a href="../../#work" class="cs-back"><span aria-hidden="true">←</span> /work</a>
+      <p class="cs-eyebrow">Case study · SOC home lab</p>
+      <h1 class="cs-title">Proxmox + Wazuh Homelab</h1>
+      <p class="cs-summary">
+        A segmented home SOC lab I built from bare metal: a Wazuh SIEM watching real hosts, a
+        custom brute-force detection I tested offline and then live, and an attack range
+        behind its own firewall that can't touch my home network.
+      </p>
+
+      <div class="cs-glance">
+        <div class="cs-glance-tile">
+          <span class="cs-glance-key">type</span>
+          <span class="cs-glance-value">Home lab</span>
+        </div>
+        <div class="cs-glance-tile">
+          <span class="cs-glance-key">timeframe</span>
+          <span class="cs-glance-value">Oct 2026 to present</span>
+        </div>
+        <div class="cs-glance-tile">
+          <span class="cs-glance-key">tools</span>
+          <span class="cs-glance-value">Proxmox VE, Wazuh, OPNsense, Tailscale, Kali</span>
+        </div>
+        <div class="cs-glance-tile">
+          <span class="cs-glance-key">frameworks</span>
+          <span class="cs-glance-value">MITRE ATT&amp;CK</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cs-body">
+
+    <nav class="cs-toc" aria-label="On this page">
+      <span class="cs-toc-label">On this page</span>
+      <a href="#problem">The problem</a>
+      <a href="#built">What I built</a>
+      <a href="#found">What I found</a>
+      <a href="#differently">What I'd change</a>
+      <a href="#role">Why it matters</a>
+    </nav>
+
+    <article class="cs-article">
+
+      <section class="cs-section" id="problem">
+        <h2>The problem</h2>
+        <p>
+          In the Student SOC I see the finished product: an alert lands and I triage it. I
+          wanted to understand the other half. Where do the logs come from, how does a rule
+          turn noise into an alert, and what breaks along the way?
+        </p>
+        <p>
+          Class labs reset when the semester ends, so I built a lab I own and documented every
+          step in a private Git repo, the same way I'd want a teammate to write up a change.
+        </p>
+      </section>
+
+      <section class="cs-section" id="built">
+        <h2>What I built</h2>
+        <p>
+          The hypervisor is a repurposed desktop (11th gen i5, 16GB RAM) that now runs headless as a Proxmox VE 9.2 host.
+          Before building anything on it, I locked it down: enterprise repos swapped for the
+          no-subscription repo, TOTP 2FA on root, and no port forwards at all. Remote access
+          runs through Tailscale, with the Proxmox host acting as a subnet router.
+        </p>
+        <p>
+          The network has two bridges. <code>vmbr0</code> sits on the home LAN for anything that
+          needs internet. <code>vmbr1</code> has no physical port and no IP, so the VMs on it can
+          only talk to each other. An OPNsense VM now sits in front of that bridge as the lab
+          firewall, with rules that block lab traffic from reaching the home LAN.
+        </p>
+
+        <figure class="cs-figure">
+          <img src="network.svg" alt="Network diagram showing the ISP connection through a UniFi router, mesh node, and switch to the Proxmox host, with the Wazuh VM on the home LAN bridge and Kali and Metasploitable on an isolated bridge with no uplink." width="1000" height="780" loading="lazy">
+          <figcaption>The lab as first built: home LAN on vmbr0, attack range sealed off on vmbr1. OPNsense now gates vmbr1.</figcaption>
+        </figure>
+
+        <p>
+          The SIEM is a Wazuh 4.14 all-in-one VM on Ubuntu Server 24.04. I enrolled two agents:
+          my Windows 11 desktop, which reports CIS benchmark and vulnerability data, and the
+          Proxmox host itself, which ships its journald logs.
+        </p>
+
+        <figure class="cs-figure">
+          <img src="wazuh-agents.webp" alt="Wazuh endpoints dashboard showing two active agents: quinn-desktop on Windows 11 Pro and pve on Debian 13, both on version 4.14.9." width="1916" height="739" loading="lazy">
+          <figcaption>Both agents reporting to the manager.</figcaption>
+        </figure>
+      </section>
+
+      <section class="cs-section" id="found">
+        <h2>What I found</h2>
+
+        <h3>A critical CVE that wasn't critical here</h3>
+        <p>
+          Wazuh's vulnerability detection flagged CVE-2026-81376 on my desktop, a VS Code
+          Workspace Trust bypass rated CVSS 9.6. Before treating it as a fire, I checked the
+          context: low EPSS, not in CISA's KEV catalog, and exploitation requires opening a
+          malicious workspace. Real risk was low, but the fix was cheap, so I updated VS Code
+          and confirmed the finding cleared in the dashboard.
+        </p>
+
+        <h3>A brute-force detection, mapped to T1110.001</h3>
+        <p>
+          My first plan was to write a decoder and rule from scratch for Proxmox login failures.
+          Testing in <code>wazuh-logtest</code> showed Wazuh already decodes <code>pvedaemon</code>
+          and ships rule 87201, which fires on every single failure. Rewriting that would have
+          added nothing.
+        </p>
+        <p>
+          What was missing was correlation. One failed login is a typo. Five from the same
+          address in two minutes is an attack. So rule 100101 builds on 87201 and only fires on
+          that pattern:
+        </p>
+
+        <pre class="cs-code"><code>&lt;rule id="100101" level="10" frequency="5" timeframe="120"&gt;
+  &lt;if_matched_sid&gt;87201&lt;/if_matched_sid&gt;
+  &lt;same_srcip /&gt;
+  &lt;description&gt;Proxmox: possible brute force, 5 failed logins from $(srcip) in 2 min&lt;/description&gt;
+  &lt;mitre&gt;&lt;id&gt;T1110.001&lt;/id&gt;&lt;/mitre&gt;
+&lt;/rule&gt;</code></pre>
+
+        <p>
+          I tested it twice. Offline, I fed the same log line to <code>wazuh-logtest</code> five
+          times: events 1 to 4 matched 87201, and event 5 escalated to 100101 at level 10 with
+          the MITRE mapping.
+        </p>
+
+        <figure class="cs-figure">
+          <img src="logtest.webp" alt="wazuh-logtest output showing built-in rule 87201 matching a Proxmox authentication failure, then custom rule 100101 firing at level 10 with MITRE technique T1110.001, Password Guessing." width="1453" height="799" loading="lazy">
+          <figcaption>Event 5 escalates from 87201 to 100101.</figcaption>
+        </figure>
+
+        <p>
+          Then live: I failed the Proxmox web login five times from a private browser window. The
+          alert fired once, and its <code>previous_output</code> field held the earlier failures
+          that built up to it. One detail I checked: root has 2FA, but the password check fails
+          before the TOTP prompt, so the rule still sees password guessing.
+        </p>
+
+        <figure class="cs-figure">
+          <img src="alert-detail.webp" alt="Wazuh alert detail for rule 100101 showing the full log line, the journald source, and a previous_output field listing the earlier failed logins from the same address." width="955" height="887" loading="lazy">
+          <figcaption>The live alert, with the failures that triggered it.</figcaption>
+        </figure>
+
+        <h3>An attack range that can't leak</h3>
+        <p>
+          On <code>vmbr1</code> I built a Kali VM and a Metasploitable 2 target. Before attacking
+          anything, I proved the isolation: from Kali, pings to the internet, my home gateway, and
+          the Proxmox host all fail with no route.
+        </p>
+
+        <figure class="cs-figure">
+          <img src="isolation-test.webp" alt="Kali terminal showing pings to 8.8.8.8, 192.168.1.1, and 192.168.1.109 all failing with Network is unreachable." width="799" height="297" loading="lazy">
+          <figcaption>No route off the lab network.</figcaption>
+        </figure>
+
+        <p>
+          An <code>nmap -sV</code> scan of the target showed the expected Metasploitable surface,
+          including a bindshell on port 1524. Connecting with <code>nc</code> dropped straight
+          into a root shell with no exploit needed, which is a good reminder of what one forgotten
+          service can cost.
+        </p>
+
+        <div class="cs-metrics">
+          <div class="cs-metric">
+            <span class="cs-metric-value">2</span>
+            <span class="cs-metric-label">Wazuh agents reporting</span>
+          </div>
+          <div class="cs-metric">
+            <span class="cs-metric-value">5 in 120s</span>
+            <span class="cs-metric-label">failed logins to fire rule 100101</span>
+          </div>
+          <div class="cs-metric">
+            <span class="cs-metric-value">0</span>
+            <span class="cs-metric-label">routes from the attack range to my LAN</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section" id="differently">
+        <h2>What I'd do differently</h2>
+        <p>
+          <strong>Check what already exists first.</strong> I almost spent an evening writing a
+          decoder Wazuh already ships. Now I start every detection in <code>wazuh-logtest</code>
+          to see what the built-in rules catch, and only add the part they miss.
+        </p>
+        <p>
+          <strong>Sweat the boring settings.</strong> The Proxmox installer defaulted my time zone
+          to America/Adak. I caught it, but in a SIEM a wrong clock quietly breaks every timeline
+          you build later.
+        </p>
+        <p>
+          <strong>Plan addressing before building.</strong> My router can't see wired clients
+          behind the mesh node, so DHCP reservations weren't an option. I set static IPs on each
+          host, but I still need to confirm they sit outside the DHCP pool.
+        </p>
+        <p>
+          Next up: bringing my Raspberry Pi Cowrie honeypot back online and shipping its logs into
+          Wazuh alongside my Python session parser, and adding a Windows Server domain controller
+          with Sysmon.
+        </p>
+      </section>
+
+      <section class="cs-callout" id="role">
+        <h2>Why this matters for a SOC role</h2>
+        <p>
+          This is the analyst job from the other side of the console. Deciding that one typo
+          should stay quiet while five guesses should page someone is the same judgment I use
+          triaging alerts in the Student SOC, and every change here is written down the way an
+          incident ticket should be.
+        </p>
+      </section>
+
+      <div class="cs-actions">
+        <a href="../../#work" class="btn btn-secondary">Back to all work</a>
+      </div>
+      <p class="cs-note">The lab repo is private. I'm happy to walk through it in an interview.</p>
+
+    </article>
+  </div>
+
+</main>
+
+<footer class="site-footer">&copy; 2026 Quinn Doak · Chesapeake, Virginia</footer>
+
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/case-study.js"></script>
+</body>
+</html>
