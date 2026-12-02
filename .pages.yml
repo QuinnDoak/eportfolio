@@ -1,19 +1,18 @@
+# Pages CMS config. Field lists must match the JSON in data/ exactly:
+# Pages CMS only writes back fields defined here, so a missing field gets
+# dropped on save. Update this file whenever a data schema changes.
+
 media:
   input: assets
   output: assets
 
 content:
   - name: site
-    label: Site & About
+    label: Site, hero & about
     type: file
     path: data/site.json
     format: json
     fields:
-      - name: lastUpdated
-        label: Last updated
-        type: date
-        options:
-          format: yyyy-MM-dd
       - name: meta
         label: SEO metadata
         type: object
@@ -25,66 +24,99 @@ content:
           - name: url
             type: string
       - name: hero
-        label: Hero
         type: object
         fields:
-          - name: greeting
+          - name: prompt
+            label: Terminal prompt
             type: string
           - name: name
             type: string
-          - name: nameHighlight
-            label: Highlighted part of name
-            type: string
-          - name: title
+          - name: targetLine
+            label: Headline
             type: text
-          - name: bio
+          - name: supporting
+            label: Supporting line
             type: text
-          - name: photo
+          - name: actions
+            label: Buttons
             type: object
+            list: true
             fields:
-              - name: src
-                type: image
-              - name: alt
+              - name: label
                 type: string
-              - name: width
-                type: number
-              - name: height
-                type: number
+              - name: href
+                type: string
+              - name: style
+                type: select
+                options:
+                  values: [primary, secondary]
+      - name: status
+        label: profile.status panel
+        type: object
+        fields:
+          - name: title
+            type: string
+          - name: badge
+            type: string
+          - name: rows
+            type: object
+            list:
+              collapsible:
+                summary: "{key}: {value}"
+            fields:
+              - name: key
+                type: string
+              - name: value
+                type: string
+              - name: mark
+                label: Check mark text (optional, e.g. earned)
+                type: string
       - name: about
-        label: About
         type: object
         fields:
           - name: paragraphs
             type: text
             list: true
           - name: stats
+            label: Stat tiles
             type: object
             list:
               max: 4
               collapsible:
-                summary: "{number} — {label}"
+                summary: "{number}: {label}"
             fields:
               - name: number
                 type: string
               - name: label
                 type: string
-      - name: certifications
+      - name: callout
+        label: Contact callout
         type: object
-        list:
-          collapsible:
-            summary: "{name}"
         fields:
-          - name: name
+          - name: heading
             type: string
-          - name: status
-            type: select
-            options:
-              values: [Earned, Scheduled, In Progress]
-      - name: relevantCoursework
-        label: Relevant coursework
-        type: string
-        list: true
+          - name: subline
+            type: text
+          - name: actions
+            label: Buttons
+            type: object
+            list: true
+            fields:
+              - name: label
+                type: string
+              - name: href
+                type: string
+              - name: style
+                type: select
+                options:
+                  values: [primary, secondary]
+      - name: footer
+        type: object
+        fields:
+          - name: location
+            type: string
       - name: contact
+        label: Contact links
         type: object
         list:
           collapsible:
@@ -98,53 +130,109 @@ content:
             type: string
 
   - name: projects
-    label: Projects
+    label: Selected work
     type: file
     path: data/projects.json
     format: json
     list: true
     fields:
-      - name: name
+      - name: slug
+        description: Lowercase with hyphens. Must match the folder name if there is a case study.
+        type: string
+      - name: title
+        type: string
+      - name: category
+        description: 'e.g. "SOC · Home lab"'
         type: string
       - name: status
         type: select
         options:
-          values: [live, wip, completed]
-      - name: statusLabel
-        label: Status badge text
-        type: string
-      - name: accent
-        type: select
-        options:
-          values:
-            - { label: "Default (teal)", value: "" }
-            - { label: "Purple", value: "accent-purple" }
-            - { label: "Green", value: "accent-green" }
-            - { label: "Orange", value: "accent-orange" }
-            - { label: "Red", value: "accent-red" }
-            - { label: "Yellow", value: "accent-yellow" }
-      - name: desc
-        label: Description
+          values: [active, in progress, completed]
+      - name: featured
+        description: Show on the homepage
+        type: boolean
+      - name: caseStudy
+        label: Has a case study page
+        type: boolean
+      - name: summary
         type: text
-      - name: highlights
-        type: text
-        list: true
-      - name: stack
-        label: Tech stack chips
+      - name: tags
         type: string
         list: true
-      - name: link
-        label: External link
+      - name: image
+        description: Optional. Leave empty for a text placeholder.
         type: object
         fields:
-          - name: href
+          - name: src
+            type: image
+          - name: alt
+            label: Alt text (full sentence)
             type: string
-          - name: label
+          - name: width
+            type: number
+          - name: height
+            type: number
+      - name: links
+        type: object
+        fields:
+          - name: live
+            label: Live site URL (used when there is no case study)
             type: string
-            description: 'Include the arrow, e.g. "↗ Live Site"'
+
+  - name: experience
+    label: Experience & education
+    type: file
+    path: data/experience.json
+    format: json
+    fields:
+      - name: work
+        label: Work (newest first)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}: {org}"
+        fields:
+          - name: featured
+            label: Featured card (full width, with bullets and tools)
+            type: boolean
+          - name: date
+            type: string
+          - name: title
+            type: string
+          - name: org
+            type: string
+          - name: summary
+            label: Summary (featured only)
+            type: text
+          - name: bullets
+            label: Bullets (featured only)
+            type: text
+            list: true
+          - name: tools
+            label: Tool chips (featured only)
+            type: string
+            list: true
+          - name: detail
+            label: One-line detail (tiles only)
+            type: text
+      - name: education
+        type: object
+        list:
+          collapsible:
+            summary: "{title}"
+        fields:
+          - name: date
+            type: string
+          - name: title
+            type: string
+          - name: org
+            type: string
+          - name: detail
+            type: text
 
   - name: courses
-    label: Courses
+    label: Academics
     type: file
     path: data/courses.json
     format: json
@@ -155,7 +243,7 @@ content:
         list:
           collapsible:
             collapsed: true
-            summary: "{code} — {name}"
+            summary: "{code}: {name}"
         fields:
           - name: code
             type: string
@@ -163,16 +251,6 @@ content:
             type: string
           - name: semester
             type: string
-          - name: accent
-            type: select
-            options:
-              values:
-                - { label: "Default (teal)", value: "" }
-                - { label: "Purple", value: "accent-purple" }
-                - { label: "Green", value: "accent-green" }
-                - { label: "Orange", value: "accent-orange" }
-                - { label: "Red", value: "accent-red" }
-                - { label: "Yellow", value: "accent-yellow" }
           - name: desc
             label: Description
             type: text
@@ -198,49 +276,12 @@ content:
             type: object
             list:
               collapsible:
-                summary: "{code} — {name}"
+                summary: "{code}: {name}"
             fields:
               - name: code
                 type: string
               - name: name
                 type: string
-
-  - name: experience
-    label: Experience
-    type: file
-    path: data/experience.json
-    format: json
-    fields:
-      - name: education
-        type: object
-        list:
-          collapsible:
-            summary: "{title}"
-        fields:
-          - name: date
-            type: string
-          - name: title
-            type: string
-          - name: org
-            type: string
-          - name: detail
-            type: text
-      - name: work
-        label: Work (newest first)
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{title} — {org}"
-        fields:
-          - name: date
-            type: string
-          - name: title
-            type: string
-          - name: org
-            type: string
-          - name: detail
-            type: text
 
   - name: skills
     label: Skills

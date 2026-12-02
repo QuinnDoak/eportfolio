@@ -31,7 +31,7 @@ schema would fight you more than help.
 
 ## House rules
 
-These match `eportfolio-handoff/CLAUDE.md`:
+These apply to all site copy:
 
 - No em dashes anywhere. Use colons, commas, periods, or parentheses.
 - Never invent metrics, tools, or dates.

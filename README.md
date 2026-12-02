@@ -13,8 +13,8 @@ renderer (`assets/js/main.js`) builds the page on load. Case studies are the
 exception: each is static HTML so crawlers and link previews see a real page.
 There is no framework, bundler, or npm dependency; it stays a plain static site.
 
-The design follows the "Console" spec in `eportfolio-handoff/design/HANDOFF.md`.
-Read that before changing any UI.
+The design is the "Console" system: dark theme, mono labels, teal accent. All design
+tokens live at the top of `assets/css/styles.css`; reuse them rather than adding new values.
 
 ## File map
 
@@ -55,6 +55,9 @@ robots.txt, sitemap.xml, CNAME, .nojekyll   Hosting/SEO plumbing.
 - **Add a skill** → `data/skills.json`
 - **Hero text, status panel rows, about paragraphs, stat tiles, contact** → `data/site.json`
 - **Add a case study** → see `projects/README.md`
+
+`.pages.yml` mirrors these schemas for Pages CMS. If you add a field to a data
+file, add it there too, or a CMS save will drop it.
 
 Each JSON file is an array or object of plain records; copy an existing entry as
 a template. Text is rendered as plain text (HTML is escaped), so just write
