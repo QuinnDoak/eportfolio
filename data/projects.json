@@ -5,13 +5,13 @@
     "category": "SOC · Home lab",
     "status": "active",
     "featured": true,
-    "summary": "Built a home SOC lab with a Wazuh SIEM, wrote a brute-force detection mapped to MITRE T1110.001, and proved an isolated attack range.",
+    "summary": "Built a segmented home SOC lab with a Wazuh SIEM and OPNsense firewall, and wrote a brute-force detection mapped to MITRE T1110.001.",
     "tags": [
       "Proxmox",
       "Wazuh",
+      "OPNsense",
       "MITRE ATT&CK",
-      "Detection Engineering",
-      "Tailscale"
+      "Detection Engineering"
     ],
     "image": {
       "src": "projects/homelab/wazuh-agents.webp",

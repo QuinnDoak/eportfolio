@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Proxmox + Wazuh Homelab | Quinn Doak</title>
-<meta name="description" content="A home SOC lab built on Proxmox: a Wazuh SIEM watching real hosts, a custom brute-force detection mapped to MITRE T1110.001, and an isolated attack range.">
+<meta name="description" content="A segmented home SOC lab built on Proxmox: a Wazuh SIEM watching real hosts, a custom brute-force detection mapped to MITRE T1110.001, and an isolated attack range.">
 <meta name="author" content="Quinn Doak">
 <meta name="theme-color" content="#141618">
 <link rel="canonical" href="https://quinndoak.dev/projects/homelab/">
@@ -68,9 +68,9 @@
       <p class="cs-eyebrow">Case study · SOC home lab</p>
       <h1 class="cs-title">Proxmox + Wazuh Homelab</h1>
       <p class="cs-summary">
-        A home SOC lab I built from bare metal: a Wazuh SIEM watching real hosts, a custom
-        brute-force detection I tested offline and then live, and an isolated attack range
-        that can't touch my home network.
+        A segmented home SOC lab I built from bare metal: a Wazuh SIEM watching real hosts, a
+        custom brute-force detection I tested offline and then live, and an attack range
+        behind its own firewall that can't touch my home network.
       </p>
 
       <div class="cs-glance">
@@ -80,11 +80,11 @@
         </div>
         <div class="cs-glance-tile">
           <span class="cs-glance-key">timeframe</span>
-          <span class="cs-glance-value">Nov 2026 to present</span>
+          <span class="cs-glance-value">Oct 2026 to present</span>
         </div>
         <div class="cs-glance-tile">
           <span class="cs-glance-key">tools</span>
-          <span class="cs-glance-value">Proxmox VE, Wazuh, Tailscale, Kali, Nmap</span>
+          <span class="cs-glance-value">Proxmox VE, Wazuh, OPNsense, Tailscale, Kali</span>
         </div>
         <div class="cs-glance-tile">
           <span class="cs-glance-key">frameworks</span>
@@ -123,7 +123,7 @@
       <section class="cs-section" id="built">
         <h2>What I built</h2>
         <p>
-          The hypervisor is a repurposed desktop (11th gen i5, 16GB RAM) running Proxmox VE 9.2.
+          The hypervisor is a repurposed desktop (11th gen i5, 16GB RAM) that now runs headless as a Proxmox VE 9.2 host.
           Before building anything on it, I locked it down: enterprise repos swapped for the
           no-subscription repo, TOTP 2FA on root, and no port forwards at all. Remote access
           runs through Tailscale, with the Proxmox host acting as a subnet router.
@@ -131,12 +131,13 @@
         <p>
           The network has two bridges. <code>vmbr0</code> sits on the home LAN for anything that
           needs internet. <code>vmbr1</code> has no physical port and no IP, so the VMs on it can
-          only talk to each other.
+          only talk to each other. An OPNsense VM now sits in front of that bridge as the lab
+          firewall, with rules that block lab traffic from reaching the home LAN.
         </p>
 
         <figure class="cs-figure">
           <img src="network.svg" alt="Network diagram showing the ISP connection through a UniFi router, mesh node, and switch to the Proxmox host, with the Wazuh VM on the home LAN bridge and Kali and Metasploitable on an isolated bridge with no uplink." width="1000" height="780" loading="lazy">
-          <figcaption>The full lab: home LAN on vmbr0, attack range sealed off on vmbr1.</figcaption>
+          <figcaption>The lab as first built: home LAN on vmbr0, attack range sealed off on vmbr1. OPNsense now gates vmbr1.</figcaption>
         </figure>
 
         <p>
@@ -260,8 +261,8 @@
         </p>
         <p>
           Next up: bringing my Raspberry Pi Cowrie honeypot back online and shipping its logs into
-          Wazuh, a Windows Server domain controller with Sysmon, and an OPNsense VM as a
-          controlled gateway for the attack range.
+          Wazuh alongside my Python session parser, and adding a Windows Server domain controller
+          with Sysmon.
         </p>
       </section>
 

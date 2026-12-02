@@ -11,7 +11,9 @@
       "AQL",
       "MITRE ATT&CK",
       "Phishing Analysis",
-      "Incident Triage"
+      "Incident Triage",
+      "LOLBAS",
+      "SANS Hunt Evil"
     ]
   },
   {
@@ -34,7 +36,8 @@
       "macOS",
       "Proxmox VE",
       "VirtualBox",
-      "VMware"
+      "VMware",
+      "KVM/QEMU"
     ]
   },
   {
@@ -48,7 +51,10 @@
       "DNS",
       "DHCP",
       "IPv6",
-      "Tailscale"
+      "Tailscale",
+      "OPNsense",
+      "Network Segmentation",
+      "UniFi"
     ]
   },
   {
@@ -61,7 +67,8 @@
       "Log Analysis",
       "Active Directory",
       "John the Ripper",
-      "Threat Analysis"
+      "Threat Analysis",
+      "Metasploit"
     ]
   },
   {
@@ -83,7 +90,8 @@
       "Git",
       "Firebase",
       "HTML / CSS",
-      "Technical Writing"
+      "Technical Writing",
+      "SQL"
     ]
   }
 ]

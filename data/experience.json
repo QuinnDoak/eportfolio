@@ -3,7 +3,7 @@
     {
       "featured": true,
       "date": "Aug 2026 to present",
-      "title": "Student SOC Analyst",
+      "title": "Student Security Analyst",
       "org": "Old Dominion University Student Security Operations Center",
       "summary": "Selected for a competitive two-semester program with a summer internship. I work rotating CrowdStrike, PagerDuty, and user investigation shifts covering the whole university.",
       "tools": [
@@ -15,10 +15,10 @@
         "AQL"
       ],
       "bullets": [
-        "Identified and contained unauthorized software installs across multiple faculty endpoints in CrowdStrike Falcon, and linked the activity to an active malvertising campaign",
-        "Investigate risky sign-ins and compromised accounts using KQL in Microsoft Entra ID and AQL in IBM QRadar, separating real compromises from false positives",
-        "Triage reported phishing through PagerDuty against 85% accuracy, sub-2-minute MTTA, and sub-40-minute MTTR targets",
-        "Document findings and escalate per SOC procedures"
+        "Triage CrowdStrike Falcon endpoint detections independently, using LOLBAS and the SANS Hunt Evil reference to separate malicious from benign process activity. Identified and contained unauthorized software installs on multiple faculty endpoints and linked them to an active malvertising campaign",
+        "Review risky-user sign-ins using KQL in Microsoft Entra ID and AQL in IBM QRadar to decide whether account access is legitimate, documenting each investigation in timestamped notes",
+        "Analyze and resolve phishing incidents through PagerDuty, including a credential phishing campaign targeting faculty accounts",
+        "Present case reviews to SOC staff each reporting period"
       ]
     },
     {
@@ -31,24 +31,24 @@
       "date": "Jul 2026",
       "title": "Staff Instructor, CyberAI Summer Camp",
       "org": "Old Dominion University",
-      "detail": "Built and taught a week of AI and cybersecurity sessions, including hands-on phishing labs. Earned a faculty recommendation to the Student SOC."
+      "detail": "Built and taught a week of sessions on how attackers use AI, hands-on phishing labs, and AI model training. Earned a faculty recommendation to the Student SOC."
     },
     {
       "date": "Aug 2025 to present",
       "title": "Guest Advocate",
       "org": "Target",
-      "detail": "Service desk escalations, fraud-sensitive returns, and strict verification procedures. Train new team members."
+      "detail": "Resolve returns, escalations, and policy questions at guest services. Cross-trained across seven areas, including fulfillment, Drive Up, and the tech department."
     },
     {
       "date": "Nov 2024 to present",
-      "title": "Banquet Captain",
-      "org": "Traditions Catering and Events",
-      "detail": "Promoted from banquet server. [TODO: what you run on event night, crew size, typical guest count]"
+      "title": "Banquet Captain and Manager on Duty",
+      "org": "Southside Food Solutions",
+      "detail": "Promoted from banquet server in Oct 2026. Lead event staff and coordinate setup, service timing, and breakdown with the kitchen and clients."
     },
     {
       "date": "[TODO: first year] to present",
       "title": "Sound Engineer, Annual School Play",
-      "org": "Atlantic Shores [TODO: full school name]",
+      "org": "Atlantic Shores Christian School",
       "detail": "Run live sound for the school play every year. [TODO: board, mic count, cast size]"
     },
     {
@@ -63,7 +63,7 @@
       "date": "Aug 2024 to Dec 2027 (expected)",
       "title": "B.S. Cybersecurity, Minor in Political Science",
       "org": "Old Dominion University, Norfolk, VA",
-      "detail": "GPA 3.49/4.0. Focused on security operations, network security, and cyber policy. Hands-on lab work with Linux, packet and log analysis, intrusion detection, and secure infrastructure design, paired with coursework on governance and cyber law."
+      "detail": "GPA 3.51/4.0, Presidential Scholarship. Focused on security operations, network security, and cyber policy, with hands-on lab work in Linux, packet and log analysis, intrusion detection, and secure infrastructure design."
     }
   ]
 }

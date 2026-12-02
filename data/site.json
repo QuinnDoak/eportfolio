@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Quinn Doak | Cybersecurity ePortfolio",
-    "description": "Quinn Doak, Student SOC Analyst at Old Dominion University. Security+ certified, working in CrowdStrike, QRadar, and Entra ID. Seeking SOC and GRC internships. U.S. citizen, eligible for Secret clearance.",
+    "description": "Quinn Doak, Student Security Analyst at Old Dominion University. Security+ certified, working in CrowdStrike, QRadar, and Entra ID. Seeking SOC and GRC internships. U.S. citizen, eligible for Secret clearance.",
     "url": "https://quinndoak.dev/"
   },
   "hero": {
@@ -66,7 +66,7 @@
   "about": {
     "paragraphs": [
       "I'm a cybersecurity student at ODU with a Political Science minor. I like the overlap between technical controls and the policy that decides which ones matter, which is why I chase both SOC and GRC work. At home that means a Proxmox lab running Wazuh, where I write and break my own detections.",
-      "A lot of my life happens behind the scenes. I'm a banquet captain at Traditions Catering, a stagehand with IATSE Local 285 for concerts at The Dome and the amphitheater, and every year I run sound for the Atlantic Shores school play. Live events don't pause when something breaks. You find the problem, fix it quietly, and keep the show going, which is pretty much what a good SOC shift looks like.",
+      "A lot of my life happens behind the scenes. I'm a banquet captain and manager on duty at Southside Food Solutions, a stagehand with IATSE Local 285 for concerts at The Dome and the amphitheater, and every year I run sound for the Atlantic Shores Christian School play. Live events don't pause when something breaks. You find the problem, fix it quietly, and keep the show going, which is pretty much what a good SOC shift looks like.",
       "I'm looking for SOC and GRC internships and entry-level roles in the Hampton Roads defense community, graduating December 2027. U.S. citizen, eligible for Secret clearance."
     ],
     "stats": [
